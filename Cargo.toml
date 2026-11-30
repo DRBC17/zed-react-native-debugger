@@ -1,0 +1,21 @@
+[package]
+name = "zed-react-native-debugger"
+version = "0.1.0"
+edition = "2021"
+publish = false
+authors = ["DRBC17"]
+license = "MIT"
+repository = "https://github.com/DRBC17/zed-react-native-debugger"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+zed_extension_api = "=0.7.0"
+serde_json = "1"
+url = "2"
+
+[profile.release]
+strip = true
+lto = true
+opt-level = "s"

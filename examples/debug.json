@@ -1,0 +1,8 @@
+[
+  {
+    "label": "Attach React Native app",
+    "adapter": "React Native",
+    "request": "attach",
+    "metroUrl": "http://localhost:8081"
+  }
+]

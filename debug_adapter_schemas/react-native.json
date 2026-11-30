@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["request"],
+  "properties": {
+    "request": { "type": "string", "enum": ["attach"] },
+    "metroUrl": { "type": "string", "default": "http://localhost:8081", "description": "Metro HTTP(S) origin, not the exp+ development-client deep link." },
+    "projectRoot": { "type": "string", "description": "React Native app root. Defaults to the folder opened in Zed." },
+    "targetId": { "type": "string", "description": "Exact Metro inspector target ID. Required when several targets are available." },
+    "trace": { "type": "boolean", "default": false }
+  }
+}

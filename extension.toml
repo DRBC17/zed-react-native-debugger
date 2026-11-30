@@ -1,0 +1,10 @@
+id = "react-native-debugger"
+name = "React Native Debugger"
+version = "0.1.0"
+schema_version = 1
+authors = ["DRBC17"]
+repository = "https://github.com/DRBC17/zed-react-native-debugger"
+description = "Debug React Native apps through Metro and Hermes. Expo manually verified; React Native CLI not yet verified."
+
+[debug_adapters."React Native"]
+schema_path = "debug_adapter_schemas/react-native.json"
