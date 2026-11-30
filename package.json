@@ -1,0 +1,14 @@
+{
+  "name": "zed-react-native-debugger",
+  "version": "0.1.0",
+  "private": true,
+  "author": "DRBC17",
+  "license": "MIT",
+  "repository": "https://github.com/DRBC17/zed-react-native-debugger",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "package:extension": "node scripts/package-extension.mjs"
+  }
+}

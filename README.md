@@ -18,6 +18,7 @@ iOS has not been manually verified yet. These results do not establish compatibi
 - Zed with debugger support.
 - A development/debug build using Hermes, connected to Metro.
 - Rust with the `wasm32-wasip2` target to build the extension.
+- Node.js 22+ and npm for packaging and tests. No npm dependencies need installing.
 
 Release builds and JavaScript engines other than Hermes are outside the verified scope.
 
@@ -29,6 +30,7 @@ Run from this repository's root:
 
 ```sh
 cargo build --locked --release --target wasm32-wasip2
+npm run package:extension
 ```
 
 If you use rustup and the target is missing, install it first:
@@ -41,7 +43,9 @@ A Homebrew installation of host Rust alone may not include this target.
 
 ### 2. Install it in Zed
 
-Open **Extensions → Install Dev Extension** and select this repository's root folder. Zed builds the Rust extension using the available WASI toolchain. After source changes, rebuild and reload the development extension.
+Open **Extensions → Install Dev Extension** and select this repository's **`dist` folder**, not the repository root.
+
+The package contains the prebuilt WASM component, extension manifest and adapter schema. After changing Rust source, rebuild, repackage and reload the extension in Zed.
 
 ### 3. Add a debug profile
 
@@ -119,9 +123,10 @@ Concurrent sessions and additional platforms still require manual validation.
 ```sh
 cargo test --locked --lib
 cargo fmt --all -- --check
+npm test
 ```
 
-Rust tests cover Metro target selection, the custom js-debug entrypoint and Hermes/source-map configuration. Editor interaction and end-to-end compatibility are checked manually; passing these tests is not proof of a new workflow.
+Rust tests cover Metro target selection and Hermes/source-map configuration. Node tests cover packaging and schema compatibility. Editor interaction and end-to-end compatibility are checked manually; passing these tests is not proof of a new workflow.
 
 ### Source layout
 
@@ -129,6 +134,21 @@ Rust tests cover Metro target selection, the custom js-debug entrypoint and Herm
 - `src/metro.rs`: Metro inspector discovery.
 - `src/js_debug.rs`: pinned js-debug download, cache and custom entrypoint.
 - `src/attach.rs`: target selection, profile validation and source-map configuration.
+
+## Publication checklist
+
+This repository is prepared locally for a future submission, not published to the Zed catalog. `dist` is for local development installation; the catalog submission points to the source repository.
+
+- [x] Debugger-specific extension ID: `react-native-debugger`.
+- [x] MIT license and source repository metadata.
+- [x] js-debug downloaded at runtime, not bundled with the extension.
+- [ ] Confirm the source repository is public and the extension ID/functionality does not duplicate an existing catalog entry.
+- [ ] Approve a source commit and manually test that exact commit in Zed.
+- [ ] Submit a PR to `zed-industries/extensions`: add the public HTTPS repository as `extensions/react-native-debugger`, register matching metadata/version in `extensions.toml`, and run the catalog's `pnpm sort-extensions` command.
+
+Source repository: [DRBC17/zed-react-native-debugger](https://github.com/DRBC17/zed-react-native-debugger). The URL is normalized from the local Git origin's repository path; public availability has not been checked here. No commits, push, catalog PR or publication are performed by the build/package commands.
+
+See Zed's [publishing prerequisites](https://zed.dev/docs/extensions/publishing/prerequisites), [license requirements](https://zed.dev/docs/extensions/publishing/license-requirements), and [publishing guide](https://zed.dev/docs/extensions/publishing/publishing-guide) before submitting.
 
 ## License
 
